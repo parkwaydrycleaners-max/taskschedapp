@@ -5,7 +5,7 @@
 <title>Top Cleaners & Alterations – Intranet</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- LOGIN GUARD (UNCHANGED BEHAVIOR) -->
+<!-- LOGIN GUARD -->
 <script>
 (function () {
     if (sessionStorage.getItem("authorized") !== "yes") {
@@ -15,9 +15,7 @@
 </script>
 
 <style>
-/* ==================================================
-   GLOBAL RESET & VARIABLES
-================================================== */
+/* GLOBAL */
 * { box-sizing: border-box; }
 
 :root {
@@ -32,17 +30,7 @@ body {
     color: #222;
 }
 
-/* default */
-.element { display: none; }
-
-/* mobile override */
-@media (...) {
-  .element { display: block; }
-}
-    
-/* ==================================================
-   HEADER
-================================================== */
+/* HEADER */
 .logo-wrap {
     background: #fff;
     padding: 16px;
@@ -54,9 +42,7 @@ body {
     width: 100%;
 }
 
-/* ==================================================
-   DASHBOARD LAYOUT
-================================================== */
+/* DASHBOARD */
 .dashboard-layout {
     display: grid;
     grid-template-columns: var(--left-panel-width) 1fr;
@@ -66,11 +52,7 @@ body {
     margin: 0 auto;
     min-height: calc(200vh - 240px);
 }
-
-/* LEFT PANEL */
-.dashboard-left {
-    margin-right: 4px;
-}
+.dashboard-left { margin-right: 4px; }
 .staff-app-wrapper {
     height: calc(100vh - 120px);
     background: #fff;
@@ -83,15 +65,7 @@ body {
     height: 100%;
     border: none;
 }
-
-/* RIGHT PANEL */
-.dashboard-right {
-    overflow-y: auto;
-}
-
-/* ==================================================
-   TILE GRID
-================================================== */
+.dashboard-right { overflow-y: auto; }
 .tile-section { padding: 0; }
 
 .tiles {
@@ -100,7 +74,6 @@ body {
     gap: 16px;
     justify-content: start;
 }
-
 .tile {
     width: var(--tile-size);
     height: var(--tile-size);
@@ -115,7 +88,6 @@ body {
     cursor: pointer;
     text-align: center;
 }
-
 .tile svg {
     width: 36px;
     height: 36px;
@@ -126,14 +98,9 @@ body {
     stroke-linecap: round;
     stroke-linejoin: round;
 }
+.tile:hover,
+.tile:focus-visible { outline: 2px solid #0a75ff; }
 
-.tile:hover {
-    outline: 2px solid #0a75ff;
-}
-
-/* ==================================================
-   TILE GROUP SECTIONS
-================================================== */
 .tile-group {
     grid-column: 1 / -1;
     margin-top: 28px;
@@ -144,9 +111,7 @@ body {
     padding-left: 4px;
 }
 
-/* ==================================================
-   REVIEW TILES
-================================================== */
+/* REVIEW TILES */
 .tile.rating-tile {
     height: auto;
     min-height: var(--tile-size);
@@ -156,28 +121,14 @@ body {
 .rating-header {
     display: flex;
     align-items: center;
-    gap: 8px;a
+    gap: 8px;
 }
-.rating-header svg {
-    width: 20px;
-    height: 20px;
-}
-.rating-title {
-    font-weight: bold;
-    font-size: 0.9rem;
-}
-.rating-line {
-    font-size: 0.85rem;
-    margin-top: 4px;
-}
-.rating-bars {
-    margin-top: 6px;
-    font-size: 1rem;
-}
+.rating-header svg { width: 20px; height: 20px; }
+.rating-title { font-weight: bold; font-size: 0.9rem; }
+.rating-line { font-size: 0.85rem; margin-top: 4px; }
+.rating-bars { margin-top: 6px; font-size: 1rem; }
 
-/* ==================================================
-   MODALS — ORIGINAL BEHAVIOR (DO NOT CHANGE)
-================================================== */
+/* MODALS — ORIGINAL BEHAVIOR */
 .modal-overlay {
     position: fixed;
     inset: 0;
@@ -187,7 +138,6 @@ body {
     justify-content: center;
     z-index: 9999;
 }
-
 .modal-box {
     background: #fff;
     width: 100%;
@@ -198,7 +148,6 @@ body {
     max-height: 90vh;
     overflow-y: auto;
 }
-
 .modal-close-x {
     position: absolute;
     top: 10px;
@@ -207,18 +156,14 @@ body {
     cursor: pointer;
 }
 
-/* ==================================================
-   SHARED FORM ELEMENTS
-================================================== */
+/* SHARED FORM ELEMENTS */
 button {
     width: 100%;
     padding: 12px;
     margin-top: 10px;
 }
-
 .primary-btn { font-weight: bold; }
 .close-btn { background: #ccc; }
-
 .results-box {
     margin: 16px 0;
     padding: 12px;
@@ -227,34 +172,20 @@ button {
     text-align: center;
     font-weight: bold;
 }
-
-.final-total {
-    font-size: 1.15rem;
-    font-weight: bold;
-}
-
+.final-total { font-size: 1.15rem; font-weight: bold; }
 .estimate-note {
     font-size: 0.75rem;
     color: #666;
     margin-top: 4px;
 }
-
-.estimator-section {
-    margin-bottom: 32px;
-}
-
-.required-section {
-    font-weight: 600;
-    color: #000;
-}
-
+.estimator-section { margin-bottom: 32px; }
+.required-section { font-weight: 600; color: #000; }
 .required-note {
     font-weight: normal;
     font-size: 0.85rem;
     color: #b00020;
     margin-left: 4px;
 }
-
 .info-icon {
     display: inline-flex;
     align-items: center;
@@ -268,19 +199,9 @@ button {
     margin-left: 6px;
     cursor: pointer;
 }
+.info-icon:hover { background: #333; color: #fff; }
+.small-modal { max-width: 420px; }
 
-.info-icon:hover {
-    background: #333;
-    color: #fff;
-}
-
-.small-modal {
-    max-width: 420px;
-}
-    
-/* ==================================================
-   WEDDING IMAGE — ORIGINAL RULES
-================================================== */
 .dress-type-image {
     text-align: center;
     margin-bottom: 12px;
@@ -291,72 +212,16 @@ button {
     border-radius: 6px;
 }
 
-/* ==================================================
-   FOOTER
-================================================== */
+/* FOOTER */
 .footer {
     text-align: center;
     font-size: 0.85rem;
     padding: 20px 10px;
     color: #555;
 }
+.mobile-checklist-btn { display: none; }
 
-/* ==================================================
-   MOBILE / DESKTOP VISIBILITY RULES (FIXED)
-================================================== */
-
-/* ✅ Default (DESKTOP) */
-.mobile-checklist-btn {
-    display: none;
-}
-
-/* ==================================================
-   MOBILE
-================================================== */
-@media (max-width: 900px) {
-
-    .dashboard-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .staff-app-wrapper {
-        height: 80vh;
-    }
-
-    .tiles {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    /* ✅ Show checklist button on mobile */
-    .mobile-checklist-btn {
-        display: block;
-        background: #fff;
-        padding: 14px;
-        margin-bottom: 12px;
-        border-radius: 10px;
-        font-weight: bold;
-        text-align: center;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-        cursor: pointer;
-    }
-}
-
-/* ==================================================
-   SMALL MOBILE (OPTIONAL)
-================================================== */
-@media (max-width: 600px) {
-    .tiles {
-        grid-template-columns: 1fr;   
-    }
-     .sneaker-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* ==================================================
-   SNEAKER
-================================================== */
-    
+/* SNEAKER */
 .sneaker-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -364,90 +229,52 @@ button {
     margin-top: 10px;
     text-align: center;
 }
-
 .sneaker-option {
     display: flex;
     flex-direction: column;
     align-items: center;
     cursor: pointer;
 }
-
-.sneaker-option input {
-    margin-right: 5px;
-}
-
-/* Image cropping from single combined image */
+.sneaker-option input { margin-right: 5px; }
 .sneaker-option img {
     width: 100%;
     max-width: 120px;
     height: auto;
     margin-bottom: 6px;
 }
+.sneaker-img-left { object-fit: cover; object-position: left; }
+.sneaker-img-center { object-fit: cover; object-position: center; }
+.sneaker-img-right { object-fit: cover; object-position: right; }
 
-/* Crop left third */
-.sneaker-img-left {
-    object-fit: cover;
-    object-position: left;
-}
-
-/* Crop center third */
-.sneaker-img-center {
-    object-fit: cover;
-    object-position: center;
-}
-
-/* Crop right third */
-.sneaker-img-right {
-    object-fit: cover;
-    object-position: right;
-}
-
-/* Add breathing room above Material section */
-#sneakerModal .estimator-section {
-    margin-bottom: 36px;
-}
-
+#sneakerModal .estimator-section { margin-bottom: 36px; }
 #sneakerModal .section-title {
     margin-bottom: 14px;
     padding-bottom: 6px;
     border-bottom: 1px solid #eee;
 }
-
-    
 .checkbox-list {
     display: flex;
     flex-direction: column;
     gap: 8px;
     margin-top: 8px;
 }
-
 .checkbox-list label {
     display: flex;
     align-items: center;
     gap: 8px;
     cursor: pointer;
 }
-    
-/* ==================================================
-   ✅ ORIGINAL CALCULATOR DESIGN — DO NOT MODIFY
-   Restores plain, readable layout exactly as designed
-================================================== */
 
+/* ORIGINAL CALCULATOR LAYOUT — KEEP THESE RULES */
 #rugModal,
 #rushModal,
-#weddingModal {
-    font-size: 0.9rem;
-}
+#weddingModal { font-size: 0.9rem; }
 
-/* Ensure natural flow */
 #hemModal > *,
 #rugModal > *,
 #rushModal > *,
-#weddingModal > * {
-    display: block;
-}
+#weddingModal > * { display: block; }
 
-/* Inputs full width by default */
 #hemModal input,
 #rugModal input,
 #rushModal input,
@@ -456,8 +283,6 @@ button {
     width: 100%;
     margin-bottom: 6px;
 }
-
-/* Checkboxes & radios inline like original */
 #hemModal input[type="checkbox"],
 #hemModal input[type="radio"],
 #rugModal input[type="checkbox"],
@@ -468,8 +293,6 @@ button {
     display: inline-block;
     margin-right: 6px;
 }
-
-/* Labels behave naturally */
 #hemModal label,
 #rugModal label,
 #rushModal label,
@@ -479,12 +302,7 @@ button {
     cursor: pointer;
 }
 
-/* ==================================================
-   ✅ RUG CLEAN ESTIMATOR — ORIGINAL DESIGN
-   Matches verified production layout EXACTLY
-================================================== */
-
-/* Length × Width on one line */
+/* RUG */
 #rugModal .rug-dimensions {
     display: flex;
     align-items: center;
@@ -492,39 +310,23 @@ button {
     gap: 6px;
     margin: 10px 0;
 }
-
-/* Inputs are narrow */
 #rugModal .rug-dimensions input {
     width: 80px;
     padding: 6px;
     text-align: center;
 }
-
-/* The × character */
 #rugModal .rug-multiply {
     font-weight: bold;
     font-size: 1.1rem;
 }
-
-/* Units dropdown below */
-#rugModal .rug-units {
-    margin-top: 6px;
-    text-align: center;
-}
-
-/* Results below */
+#rugModal .rug-units { margin-top: 6px; text-align: center; }
 #rugModal .rug-results {
     margin-top: 10px;
     text-align: center;
     font-weight: bold;
 }
 
-/* ==================================================
-   ✅ DRESS HEM ESTIMATOR — ORIGINAL GRID DESIGN
-   Matches verified screenshot EXACTLY
-================================================== */
-
-/* Header + rows use 3-column grid */
+/* HEM */
 #hemModal .calc-row {
     display: grid;
     grid-template-columns: 60px 1fr 70px;
@@ -532,53 +334,32 @@ button {
     gap: 8px;
     margin: 6px 0;
 }
-
-/* Header row */
 #hemModal .calc-header {
     font-weight: bold;
     border-bottom: 1px solid #ddd;
     padding-bottom: 6px;
     margin-bottom: 8px;
 }
-
-/* Qty input */
 #hemModal .qty-input {
     width: 55px;
     padding: 6px;
     text-align: center;
 }
-
-/* Sequins column */
-#hemModal .seq-col {
-    text-align: center;
-}
-
-/* Divider */
-#hemModal hr {
-    margin: 12px 0;
-}
-
-/* Rush + Glitter rows stay simple */
+#hemModal .seq-col { text-align: center; }
+#hemModal hr { margin: 12px 0; }
 #hemModal .rush-inline label,
 #hemModal .calc-row label {
     display: inline-flex;
     align-items: center;
     gap: 6px;
 }
-
-/* Results box */
 #hemModal .results-box {
     margin-top: 12px;
     padding: 12px;
     text-align: center;
 }
 
-/* ==================================================
-   ✅ WEDDING DRESS MODAL — LOCKED TO ORIGINAL DESIGN
-   Matches verified screenshot EXACTLY
-================================================== */
-
-/* Wedding Timing Switch */
+/* WEDDING */
 .wedding-timing-switch {
     display: flex;
     justify-content: center;
@@ -597,17 +378,9 @@ button {
     align-items: center;
     gap: 6px;
 }
-/* Helper to hide the preservation option */
-.hidden-option {
-    display: none !important;
-}
-    
-/* Modal container stays default */
-#weddingModal .modal-box {
-    max-width: 420px;
-}
+.hidden-option { display: none !important; }
 
-/* Image */
+#weddingModal .modal-box { max-width: 420px; }
 #weddingModal .dress-type-image {
     text-align: center;
     margin-bottom: 10px;
@@ -617,15 +390,11 @@ button {
     height: auto;
     border-radius: 6px;
 }
-
-/* Section titles — CENTERED */
 #weddingModal .section-title {
     text-align: center;
     font-weight: bold;
     margin: 8px 0 6px;
 }
-
-/* Dress Type radios — ONE ROW */
 #weddingModal .dress-type-options {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -639,14 +408,10 @@ button {
     justify-content: center;
     gap: 4px;
 }
-
-/* Train Length — STACKED */
 #weddingModal .option-group label {
     display: block;
     margin-bottom: 4px;
 }
-
-/* Details + Optional Services — TWO COLUMNS */
 #weddingModal .checkbox-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -657,36 +422,89 @@ button {
     align-items: center;
     gap: 6px;
 }
-
-/* Results box */
 #weddingModal .results-box {
     margin: 14px 0;
     padding: 12px;
     text-align: center;
 }
-
-/* Buttons */
 #weddingModal button {
     width: 100%;
     margin-top: 10px;
 }
 #hemModal .results-box,
-#rushModal .results-box {
+#rushModal .results-box { margin-top: 12px; }
+
+/* DOWNLOADS
+   To edit the actual links, search for: EDIT DOWNLOAD LINKS HERE
+   These styles only control how the download list looks.
+*/
+#downloadsModal .modal-box { max-width: 560px; }
+#downloadsModal h2 { padding-right: 24px; }
+.downloads-note {
+    color: #666;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+.download-list {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0;
+}
+.download-item {
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fafafa;
+}
+.download-name {
+    margin: 0;
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+}
+.download-description {
+    margin: 7px 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #555;
+    overflow-wrap: anywhere;
+}
+.download-host {
+    font-size: 0.78rem;
+    color: #666;
+    overflow-wrap: anywhere;
+}
+.download-link {
+    display: inline-block;
     margin-top: 12px;
-} 
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: #0a75ff;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+.download-link:hover { background: #005bd1; }
+.download-link:focus-visible {
+    outline: 3px solid #222;
+    outline-offset: 3px;
+}
+.download-empty {
+    color: #666;
+    padding: 12px 0;
+}
 
-/* ==================================================
-   📱 MOBILE UX — ACCORDION + CHECKLIST MODAL
-================================================== */
+/* MOBILE */
 @media (max-width: 900px) {
+    .dashboard-layout { grid-template-columns: 1fr; }
+    .dashboard-left { display: none; }
+    .dashboard-right { min-width: 0; }
+    .staff-app-wrapper { height: 80vh; }
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tile { width: 100%; min-width: 0; }
 
-    /* Hide left embedded checklist */
-    .dashboard-left {
-        display: none;
-    }
-
-    /* Mobile checklist button */
     .mobile-checklist-btn {
+        display: block;
         background: #fff;
         padding: 14px;
         margin-bottom: 12px;
@@ -696,8 +514,6 @@ button {
         box-shadow: 0 2px 6px rgba(0,0,0,0.1);
         cursor: pointer;
     }
-
-    /* Tile group headers become accordion triggers */
     .tile-group-title {
         cursor: pointer;
         padding: 10px;
@@ -705,20 +521,20 @@ button {
         border-radius: 8px;
         margin-bottom: 6px;
     }
-
-    /* Collapse tile sections by default */
-    .tile-group .tiles {
-        display: none;
-    }
-
-    /* Expanded section */
+    .tile-group .tiles { display: none; }
     .tile-group.active .tiles {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
     }
+    #downloadsModal { padding: 12px; }
 }
-    
+
+@media (max-width: 600px) {
+    .tiles,
+    .tile-group.active .tiles { grid-template-columns: 1fr; }
+    .sneaker-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
@@ -731,8 +547,6 @@ button {
 
 <!-- DASHBOARD -->
 <div class="dashboard-layout">
-
-    <!-- LEFT: MANAGER CHECKLIST (IFRAME) -->
     <aside class="dashboard-left">
         <div class="staff-app-wrapper">
             <iframe
@@ -745,472 +559,305 @@ button {
         </div>
     </aside>
 
-    <!-- RIGHT: TILE SECTIONS -->
     <main class="dashboard-right">
         <div class="tile-section">
-                <!-- MOBILE CHECKLIST ENTRY POINT -->
-                <div class="mobile-checklist-btn" onclick="openModal('staffModal')">
-                    ✅ Manager Checklist
-                </div>
-            <div class="tiles">
+            <div class="mobile-checklist-btn" onclick="openModal('staffModal')">
+                ✅ Manager Checklist
+            </div>
 
-                <!-- ===============================
-                     TOOLS
-                =============================== -->
+            <div class="tiles">
+                <!-- TOOLS -->
                 <div class="tile-group">
                     <div class="tile-group-title">Tools</div>
                     <div class="tiles">
-
-                        <!-- Alterations Scheduler (Desktop) -->
                         <div class="tile" onclick="window.open('https://parkwaydrycleaners-max.github.io/taskschedapp/altntbk.html','_blank')">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="3" y="4" width="18" height="18" rx="2"/>
-                                <path d="M3 10h18M8 2v4M16 2v4"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
                             Alterations Scheduler (Desktop)
                         </div>
-
-                        <!-- Manager Checklist (Tile) -->
                         <div class="tile" onclick="window.open('https://parkwaydrycleaners-max.github.io/taskschedapp/manchecklist.html','_blank')">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="3" y="4" width="18" height="16" rx="2"/>
-                                <path d="M7 8h10M7 12h10M7 16h6"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
                             Manager Checklist
                         </div>
-
-                        <!-- Alterations Scheduler (Mobile) -->
                         <div class="tile" onclick="window.open('https://parkwaydrycleaners-max.github.io/taskschedapp/mobileindex.html','_blank')">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="7" y="3" width="10" height="18" rx="2"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/></svg>
                             Alterations Scheduler (Mobile)
                         </div>
-
-                        <!-- Daily Reconciliation -->
                         <div class="tile" onclick="window.open('https://parkwaydrycleaners-max.github.io/taskschedapp/recon.html','_blank')">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M3 3v18h18"/>
-                                <path d="M7 14l4-4 4 4 5-5"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 4 4 5-5"/></svg>
                             Daily Reconciliation
                         </div>
-
-                        <!-- Weekly Work Schedule -->
                         <div class="tile" onclick="window.open('https://docs.google.com/spreadsheets/d/e/2PACX-1vRmUsQz_ALi-Q_DW6y3e6wjslq2S3onzpjpMrzYFh_wwstnvb79wxRDG9yGCqrbtKNpqSwQy-Y4Ro0k/pubhtml?gid=0&single=true','_blank')">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="3" y="4" width="18" height="18" rx="2"/>
-                                <path d="M3 10h18"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg>
                             Weekly Work Schedule
                         </div>
-
-                        <!-- Luxury Brands -->
                         <div class="tile" onclick="window.open('https://docs.google.com/spreadsheets/d/e/2PACX-1vRmUsQz_ALi-Q_DW6y3e6wjslq2S3onzpjpMrzYFh_wwstnvb79wxRDG9yGCqrbtKNpqSwQy-Y4Ro0k/pubhtml?gid=150558302&single=true','_blank')">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M3 12l9 9 9-9-9-9-9 9z"/>
-                                <circle cx="12" cy="12" r="2"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><path d="M3 12l9 9 9-9-9-9-9 9z"/><circle cx="12" cy="12" r="2"/></svg>
                             Luxury Brands
                         </div>
-
-                        <!-- Work Cameras -->
                         <div class="tile" onclick="window.open('http://touchmain.ddns.net:9001/','_blank')">
-                            <svg xmlns="http://w3.org" viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                              <!-- Wall mount bracket -->
-                              <path d="M2 8v8" />
-                              <path d="M2 12h4l2 4h3" />
-                              <!-- Camera body -->
-                              <path d="M5.5 6.5l12.5 4.2-2 5.8-12.5-4.2z" />
-                              <!-- Lens hood -->
-                              <path d="M18 10.7l3 1-1.3 3.8-3-1" />
+                            <svg viewBox="0 0 24 24">
+                                <path d="M2 8v8M2 12h4l2 4h3"/>
+                                <path d="M5.5 6.5l12.5 4.2-2 5.8-12.5-4.2zM18 10.7l3 1-1.3 3.8-3-1"/>
                             </svg>
                             Work Cameras
                         </div>
-                        
+
+                        <!-- DOWNLOADS TILE
+                             The list itself is edited in DOWNLOAD_LINKS below.
+                        -->
+                        <div class="tile"
+                             role="button"
+                             tabindex="0"
+                             aria-haspopup="dialog"
+                             onclick="openModal('downloadsModal')"
+                             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('downloadsModal');}">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 3v12M7 10l5 5 5-5"/>
+                                <path d="M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/>
+                            </svg>
+                            Downloads
+                        </div>
                     </div>
                 </div>
 
-                <!-- ===============================
-                     CALCULATORS
-                =============================== -->
+                <!-- CALCULATORS -->
                 <div class="tile-group">
                     <div class="tile-group-title">Calculators</div>
                     <div class="tiles">
-
                         <div class="tile" onclick="openModal('hemModal')">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M4 4l16 16M20 4L4 20"/>
-                                <circle cx="7" cy="7" r="2"/>
-                                <circle cx="17" cy="17" r="2"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/></svg>
                             Dress Hem Estimator
                         </div>
-
                         <div class="tile" onclick="window.open('https://docs.google.com/spreadsheets/d/e/2PACX-1vRmUsQz_ALi-Q_DW6y3e6wjslq2S3onzpjpMrzYFh_wwstnvb79wxRDG9yGCqrbtKNpqSwQy-Y4Ro0k/pubhtml?gid=1035596463&single=true','_blank')">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="3" y="4" width="18" height="16" rx="2"/>
-                                <path d="M3 10h18M3 14h18M3 18h18"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 14h18M3 18h18"/></svg>
                             Alterations Pricing
                         </div>
-
                         <div class="tile" onclick="openModal('rushModal')">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M13 2L3 14h7l-1 8 10-12h-7z"/>
-                            </svg>
-                            Capacity‑Based ALT Rush
+                            <svg viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg>
+                            Capacity-Based ALT Rush
                         </div>
-
-                        <!-- Sneaker Cleaning Estimator -->
                         <div class="tile" onclick="openModal('sneakerModal')">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M3 14h18l-2 5H5z"/>
-                                <path d="M5 14l4-6 4 6"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><path d="M3 14h18l-2 5H5zM5 14l4-6 4 6"/></svg>
                             Sneaker Cleaning
                         </div>
-                        
                         <div class="tile" onclick="openModal('weddingModal')">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M12 2l4 6h-8l4-6z"/>
-                                <path d="M8 8l-3 12h14l-3-12"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l4 6h-8l4-6zM8 8l-3 12h14l-3-12"/></svg>
                             Wedding Dress Clean
                         </div>
-
                         <div class="tile" onclick="openModal('rugModal')">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="3" y="4" width="18" height="16"/>
-                                <path d="M6 8h12M6 12h12M6 16h8"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M6 8h12M6 12h12M6 16h8"/></svg>
                             Rug Clean Estimator
                         </div>
-
-                        <!-- Payroll Calculator -->
                         <div class="tile" onclick="window.open('https://parkwaydrycleaners-max.github.io/taskschedapp/payroll.html','_blank')">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M12 1v22"/>
-                                <path d="M17 5H9a4 4 0 0 0 0 8h6a4 4 0 0 1 0 8H6"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9a4 4 0 0 0 0 8h6a4 4 0 0 1 0 8H6"/></svg>
                             Payroll Calculator
                         </div>
-                        
                     </div>
                 </div>
 
-                <!-- ===============================
-                     COMMUNICATE
-                =============================== -->
+                <!-- COMMUNICATE -->
                 <div class="tile-group">
                     <div class="tile-group-title">Communicate</div>
                     <div class="tiles">
-
                         <div class="tile" onclick="window.open('https://business.voiply.com/cdrs?domain=tcleanersandalterationsllc35&type=missed','_blank')">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M22 16.9v3a2 2 0 0 1-2.2 2
-                                         19.8 19.8 0 0 1-8.6-3.1
-                                         19.5 19.5 0 0 1-6-6
-                                         19.8 19.8 0 0 1-3.1-8.7
-                                         A2 2 0 0 1 4.1 2h3"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7 A2 2 0 0 1 4.1 2h3"/></svg>
                             Missed Calls
                         </div>
-
                         <div class="tile" onclick="openModal('voicemailModal')">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="3" y="6" width="18" height="12" rx="2"/>
-                                <circle cx="7" cy="12" r="2"/>
-                                <circle cx="17" cy="12" r="2"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="7" cy="12" r="2"/><circle cx="17" cy="12" r="2"/></svg>
                             Voicemail
                         </div>
-
                         <div class="tile rating-tile" onclick="window.open('https://biz.yelp.com/leads_center/Eb36giK3cXwlb6Bj9Vs-6w/leads','_blank')">
-                            <svg viewBox="0 0 24 24">
-                                <polygon points="12 2 15 9 22 9 17 14 19 22 12 18 5 22 7 14 2 9 9 9"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 22 12 18 5 22 7 14 2 9 9 9"/></svg>
                             <div class="rating-title">Yelp Inbox</div>
                             <div class="rating-line">⭐ 4.6 (362 reviews)</div>
-                            <div class="rating-line" style="font-size:0.75rem;color:#666;">
-                                Last checked: Jun 2026
-                            </div>
+                            <div class="rating-line" style="font-size:0.75rem;color:#666;">Last checked: Jun 2026</div>
                         </div>
-                        
-                          <div class="tile" onclick="window.open('https://mail.google.com/mail/u/0/#inbox','_blank')">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="2" y="4" width="20" height="16" rx="2"/>
-                                <path d="M22 6l-10 7L2 6"/>
-                            </svg>
+                        <div class="tile" onclick="window.open('https://mail.google.com/mail/u/0/#inbox','_blank')">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
                             Gmail Inbox
                         </div>
-
                         <div class="tile rating-tile" onclick="window.open('https://business.facebook.com/latest/inbox/all?asset_id=1385716841487687&business_id=155792138923304&selected_item_id=956883540843188&thread_type=WEC_MESSAGE','_blank')">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M22 12A10 10 0 1010.6 21.8v-6.6H8v-3.2h2.6V9.4
-                                         c0-2.6 1.5-4.1 3.9-4.1
-                                         1.1 0 2.2.2 2.2.2v2.5h-1.3
-                                         c-1.3 0-1.7.8-1.7 1.6v1.9H20l-.5 3.2h-3.3v6.6z"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><path d="M22 12A10 10 0 1010.6 21.8v-6.6H8v-3.2h2.6V9.4c0-2.6 1.5-4.1 3.9-4.1 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.3 0-1.7.8-1.7 1.6v1.9H20l-.5 3.2h-3.3v6.6z"/></svg>
                             <div class="rating-title">Facebook/IG/Whatsapp</div>
                             <div class="rating-line">⭐ 5.0 (189 recommendations)</div>
-                            <div class="rating-line" style="font-size:0.75rem;color:#666;">
-                                Last checked: Jan 2026
-                            </div>
+                            <div class="rating-line" style="font-size:0.75rem;color:#666;">Last checked: Jan 2026</div>
                         </div>
-
                         <div class="tile rating-tile" onclick="window.open('https://www.google.com/search?q=West+Covina+Parkway+Top+Cleaners+and+Alterations&stick=H4sIAAAAAAAA_-NgU1I1qLAwSDZKMU8xNDU1SEwzMza2MqhIMrMwMUg2T042S7EwTDMyWMRqEJ5aXKLgnF-WmZeoEJBYlF2eWKkQkl-g4JyTmpiXWlSskJiXouCYU5JalFiSmZ9XDADG4AQyXAAAAA&hl=en&mat=CegFBc_B0J0VElYBTVDHnlHUx7VRKkheCv4Yql6UJZH5uTa5OyxJVGR9UM9PKYB1GTY-QxfnnGBHz-3s2nx0o205EBM6HcgoQ3DSzXstZ32tw_UEMF6Bye8BOSg6wHObHA&authuser=0#mpd=~1557630576960538088/customers/reviews','_blank')">
-                            <svg viewBox="0 0 24 24">
-                                <polygon points="12 2 15 9 22 9 17 14 19 22 12 18 5 22 7 14 2 9 9 9"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 22 12 18 5 22 7 14 2 9 9 9"/></svg>
                             <div class="rating-title">Google Reviews</div>
                             <div id="google-rating" class="rating-line">Loading…</div>
                             <div id="google-bars" class="rating-bars"></div>
                         </div>
-
-                        <!-- UENI Bookings -->
                         <div class="tile" onclick="window.open('https://ueni.com/en-us/my-customers/west-covina-parkway-cleaners-and-alterations','_blank')">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="3" y="4" width="18" height="16" rx="2"/>
-                                <path d="M3 10h18"/>
-                                <path d="M8 2v4M16 2v4"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
                             UENI Bookings
                         </div>
-                        
-                        <!-- Directory of Contacts -->
                         <div class="tile" onclick="window.open('https://docs.google.com/spreadsheets/d/e/2PACX-1vRmUsQz_ALi-Q_DW6y3e6wjslq2S3onzpjpMrzYFh_wwstnvb79wxRDG9yGCqrbtKNpqSwQy-Y4Ro0k/pubhtml?gid=1258934891&single=true','_blank')">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="4" y="4" width="16" height="16"/>
-                                <path d="M8 9h8M8 13h5"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M8 9h8M8 13h5"/></svg>
                             Directory of Contacts
                         </div>
-
-                         <!-- WhatsApp Group -->
                         <div class="tile" onclick="window.open('https://chat.whatsapp.com/BEtrgAPrsvHBT3aN8in1SG','_blank')">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M20 12a8 8 0 1 1-3.1-6.3L21 3l-1 5.9A8 8 0 0 1 20 12z"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.1-6.3L21 3l-1 5.9A8 8 0 0 1 20 12z"/></svg>
                             WhatsApp Group
                         </div>
-
                     </div>
                 </div>
 
-                <!-- ===============================      BLACK APRON
-            =============================== -->
-            <div class="tile-group">
-                <div class="tile-group-title">Black Apron</div>
-                <div class="tiles">
-
-                    <!-- Data Parser -->
-                    <div class="tile" onclick="window.open('https://parkwaydrycleaners-max.github.io/taskschedapp/parser.html','_blank')">
-                        <svg viewBox="0 0 24 24">
-                            <rect x="3" y="4" width="18" height="16" rx="2"/>
-                            <path d="M7 8h10"/>
-                            <path d="M7 12h6"/>
-                            <path d="M7 16h8"/>
-                        </svg>
-                        Data Parser
+                <!-- BLACK APRON -->
+                <div class="tile-group">
+                    <div class="tile-group-title">Black Apron</div>
+                    <div class="tiles">
+                        <div class="tile" onclick="window.open('https://parkwaydrycleaners-max.github.io/taskschedapp/parser.html','_blank')">
+                            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg>
+                            Data Parser
+                        </div>
+                        <div class="tile" onclick="window.open('https://parkwaydrycleaners-max.github.io/taskschedapp/piececast.html','_blank')">
+                            <svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 4 4 5-5"/></svg>
+                            PieceCast
+                        </div>
+                        <div class="tile" onclick="window.open('https://parkwaydrycleaners-max.github.io/taskschedapp/staffcast.html','_blank')">
+                            <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+                            StaffCast
+                        </div>
+                        <div class="tile" onclick="window.open('https://my.waveapps.com/login/','_blank')">
+                            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><path d="M8 7V6a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-1M3 18v-7a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm8-3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/></svg>
+                            Bookkeeping
+                        </div>
+                        <div class="tile" onclick="window.open('https://portal.ipospays.com/auth/login?returnUrl=%2Freports%2Fsettlement-report','_blank')">
+                            <svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9a4 4 0 0 0 0 8h6a4 4 0 0 1 0 8H6"/></svg>
+                            IPOSpays
+                        </div>
                     </div>
-                                        
-                    <!-- PieceCast -->
-                    <div class="tile" onclick="window.open('https://parkwaydrycleaners-max.github.io/taskschedapp/piececast.html','_blank')">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M3 3v18h18"/>
-                            <path d="M7 14l4-4 4 4 5-5"/>
-                        </svg>
-                        PieceCast
-                    </div>
-            
-                    <!-- StaffCast -->
-                    <div class="tile" onclick="window.open('https://parkwaydrycleaners-max.github.io/taskschedapp/staffcast.html','_blank')">
-                        <svg viewBox="0 0 24 24">
-                            <rect x="4" y="4" width="16" height="16" rx="2"/>
-                            <path d="M8 9h8M8 13h8M8 17h5"/>
-                        </svg>
-                        StaffCast
-                    </div>
-            
-                    <!-- Bookkeeping (Wave) -->
-                    <div class="tile" onclick="window.open('https://my.waveapps.com/login/','_blank')">
-                        <svg viewBox="0 0 24 24">
-                            <rect x="3" y="3" width="18" height="18"/>
-                            <path d="M8 7V6a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-1M3 18v-7a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm8-3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/>
-                        </svg>
-                        Bookkeeping
-                    </div>
-            
-                    <!-- Settlement IPOSpays -->
-                    <div class="tile" onclick="window.open('https://portal.ipospays.com/auth/login?returnUrl=%2Freports%2Fsettlement-report','_blank')">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M12 2v20"/>
-                            <path d="M17 6H9a4 4 0 0 0 0 8h6a4 4 0 0 1 0 8H6"/>
-                        </svg>
-                        IPOSpays
-                    </div>
-            </div>
-</div>
-                
+                </div>
             </div>
         </div>
     </main>
-
 </div>
-<!-- ⚠️ WARNING:
-   Calculator modals intentionally use plain HTML flow.
-   DO NOT add grid/flex/centered layout rules here.
-   Doing so WILL break the calculators.
--->
 
-<!-- ===============================
-     SNEAKER CLEANING ESTIMATOR
-=============================== -->
+<!-- DOWNLOADS MODAL
+     Do not add links here.
+     Search for EDIT DOWNLOAD LINKS HERE in the JavaScript below.
+     The list is generated automatically from that section.
+-->
+<div id="downloadsModal"
+     class="modal-overlay"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="downloadsHeading">
+    <div class="modal-box">
+        <div class="modal-close-x"
+             role="button"
+             tabindex="0"
+             aria-label="Close downloads"
+             onclick="closeModal('downloadsModal')"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();closeModal('downloadsModal');}">✕</div>
+
+        <h2 id="downloadsHeading">Downloads</h2>
+        <p class="downloads-note">
+            Software and files for staff use. Only download and run
+            software from sources you trust.
+        </p>
+
+        <ul id="downloadList" class="download-list"></ul>
+
+        <p class="downloads-note">
+            Links open in a new tab or start a download, depending on
+            your browser and the download provider.
+        </p>
+
+        <button class="close-btn" onclick="closeModal('downloadsModal')">
+            Close
+        </button>
+    </div>
+</div>
+
+<!-- SNEAKER CLEANING ESTIMATOR -->
 <div id="sneakerModal" class="modal-overlay">
     <div class="modal-box">
         <div class="modal-close-x" onclick="closeModal('sneakerModal')">✕</div>
         <h2>Sneaker Cleaning Estimate</h2>
-
-        <!-- Sneaker Type Image -->
         <div class="dress-type-image">
             <img src="images/sneaker-types.png" alt="Low, Medium, High Top Sneakers">
         </div>
 
-<!-- Size Construction -->
-<div class="estimator-section">
-    <div class="section-title">Size Construction</div>
-
-    <div class="sneaker-grid">
-
-    <!-- Low Top -->
-    <label class="sneaker-option">
-        <div>
-            <input type="radio" name="sneakerSize" value="24.99"
-                   onchange="calculateSneaker()" checked>
-            Low Top ($24.99)
-            <span class="info-icon" onclick="showLowTopInfo(event)">ⓘ</span>
-        </div>
-    </label>
-    
-    <!-- Medium Top -->
-    <label class="sneaker-option">
-        <div>
-            <input type="radio" name="sneakerSize" value="29.99"
-                   onchange="calculateSneaker()">
-            Medium Top ($29.99)
-            <span class="info-icon" onclick="showMediumTopInfo(event)">ⓘ</span>
-        </div>
-    </label>
-    
-    <!-- High Top -->
-    <label class="sneaker-option">
-        <div>
-            <input type="radio" name="sneakerSize" value="34.99"
-                   onchange="calculateSneaker()">
-            High Top ($34.99)
-            <span class="info-icon" onclick="showHighTopInfo(event)">ⓘ</span>
-        </div>
-    </label>
-    </div>
-</div>        
-<!-- Material -->
-<div class="estimator-section">
-    <div class="section-title required-section">
-    Material 
-    <span class="required-note">
-        (Must select at least one, you can select multiple)
-    </span>
-    </div>
-
-    <div class="checkbox-list">
-        <label>
-            <input type="checkbox" class="sneaker-material" value="0" onchange="calculateSneaker()">
-            All Washable (+$0)
-        </label>
-
-        <label>
-            <input type="checkbox" class="sneaker-material" value="5" onchange="calculateSneaker()">
-            Any Suede Single-Color (+$5) All suede is the same color.
-        </label>
-
-        <label>
-            <input type="checkbox" class="sneaker-material" value="15" onchange="calculateSneaker()">
-            Any Suede Multi-color (+$15) Two or more colors of suede.
-        </label>
-        
-        <label>
-            <input type="checkbox" class="sneaker-material" value="5" onchange="calculateSneaker()">
-            Any Leather (+$5) Any amount of real leather on the shoe.
-        </label>
-
-        <label>
-            <input type="checkbox" class="sneaker-material" value="5" onchange="calculateSneaker()">
-            Satin/Silk (+$5) Any amount of satin or silk on the shoe.
-        </label>
-        
-        <label>
-            <input type="checkbox" class="sneaker-material" value="25" onchange="calculateSneaker()">
-            Luxury (+$25)
-            <span class="info-icon" onclick="showLuxuryInfo(event)">ⓘ</span>
-        </label>
-
-        <label>
-            <input type="checkbox" class="sneaker-material" value="15" onchange="calculateSneaker()">
-            Vintage/Delicate (+$15)
-            <span class="info-icon" onclick="showVintageInfo(event)">ⓘ</span>
-        </label>    
-    </div>
-</div>
-
-<!-- Additional Services -->
-<div class="estimator-section">
-    <div class="section-title">Additional Services</div>
-
-    <div class="checkbox-list">
-        <label>
-            <input type="checkbox" class="sneaker-addon" value="20" onchange="calculateSneaker()">
-            Deoxidation (+$20)
-        </label>
-
-        <label>
-            <input type="checkbox" class="sneaker-addon" value="10" onchange="calculateSneaker()">
-            Ozone (+$10)
-        </label>
-
-                <label>
-            <input type="checkbox" class="sneaker-addon" value="5" onchange="calculateSneaker()">
-            Waterproofing (+$5)
-        </label>
-    </div>
-</div>
-
-        <!-- Results -->
-        <div class="results-box">
-            <div id="sneakerTotal" class="final-total">
-                Estimated Total: $0.00
+        <div class="estimator-section">
+            <div class="section-title">Size Construction</div>
+            <div class="sneaker-grid">
+                <label class="sneaker-option">
+                    <div>
+                        <input type="radio" name="sneakerSize" value="24.99" onchange="calculateSneaker()" checked>
+                        Low Top ($24.99)
+                        <span class="info-icon" onclick="showLowTopInfo(event)">ⓘ</span>
+                    </div>
+                </label>
+                <label class="sneaker-option">
+                    <div>
+                        <input type="radio" name="sneakerSize" value="29.99" onchange="calculateSneaker()">
+                        Medium Top ($29.99)
+                        <span class="info-icon" onclick="showMediumTopInfo(event)">ⓘ</span>
+                    </div>
+                </label>
+                <label class="sneaker-option">
+                    <div>
+                        <input type="radio" name="sneakerSize" value="34.99" onchange="calculateSneaker()">
+                        High Top ($34.99)
+                        <span class="info-icon" onclick="showHighTopInfo(event)">ⓘ</span>
+                    </div>
+                </label>
             </div>
-            <div id="sneakerWarning" style="color:#b00020; font-size:0.8rem; margin-top:4px;"></div>
         </div>
 
+        <div class="estimator-section">
+            <div class="section-title required-section">
+                Material
+                <span class="required-note">(Must select at least one, you can select multiple)</span>
+            </div>
+            <div class="checkbox-list">
+                <label><input type="checkbox" class="sneaker-material" value="0" onchange="calculateSneaker()">All Washable (+$0)</label>
+                <label><input type="checkbox" class="sneaker-material" value="5" onchange="calculateSneaker()">Any Suede Single-Color (+$5) All suede is the same color.</label>
+                <label><input type="checkbox" class="sneaker-material" value="15" onchange="calculateSneaker()">Any Suede Multi-color (+$15) Two or more colors of suede.</label>
+                <label><input type="checkbox" class="sneaker-material" value="5" onchange="calculateSneaker()">Any Leather (+$5) Any amount of real leather on the shoe.</label>
+                <label><input type="checkbox" class="sneaker-material" value="5" onchange="calculateSneaker()">Satin/Silk (+$5) Any amount of satin or silk on the shoe.</label>
+                <label>
+                    <input type="checkbox" class="sneaker-material" value="25" onchange="calculateSneaker()">
+                    Luxury (+$25)
+                    <span class="info-icon" onclick="showLuxuryInfo(event)">ⓘ</span>
+                </label>
+                <label>
+                    <input type="checkbox" class="sneaker-material" value="15" onchange="calculateSneaker()">
+                    Vintage/Delicate (+$15)
+                    <span class="info-icon" onclick="showVintageInfo(event)">ⓘ</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="estimator-section">
+            <div class="section-title">Additional Services</div>
+            <div class="checkbox-list">
+                <label><input type="checkbox" class="sneaker-addon" value="20" onchange="calculateSneaker()">Deoxidation (+$20)</label>
+                <label><input type="checkbox" class="sneaker-addon" value="10" onchange="calculateSneaker()">Ozone (+$10)</label>
+                <label><input type="checkbox" class="sneaker-addon" value="5" onchange="calculateSneaker()">Waterproofing (+$5)</label>
+            </div>
+        </div>
+
+        <div class="results-box">
+            <div id="sneakerTotal" class="final-total">Estimated Total: $0.00</div>
+            <div id="sneakerWarning" style="color:#b00020;font-size:0.8rem;margin-top:4px;"></div>
+        </div>
         <button class="close-btn" onclick="closeModal('sneakerModal')">Close</button>
     </div>
 </div>
-    
-<!-- ===============================
-     DRESS HEM ESTIMATOR MODAL
-=============================== -->
+
+<!-- DRESS HEM ESTIMATOR -->
 <div id="hemModal" class="modal-overlay">
     <div class="modal-box">
         <div class="modal-close-x" onclick="closeModal('hemModal')">✕</div>
         <h2>Dress Hem Estimator</h2>
 
         <div class="calc-row calc-header">
-            <div>Qty</div>
-            <div>Service</div>
-            <div class="seq-col">Sequins?</div>
+            <div>Qty</div><div>Service</div><div class="seq-col">Sequins?</div>
         </div>
-
         <div class="calc-row">
             <input class="qty-input" id="cut1">
             <div>Cut Hem @ $6.25 / yd</div>
@@ -1221,7 +868,6 @@ button {
             <div>Cut Hem @ $6.25 / yd</div>
             <div class="seq-col"><input type="checkbox" id="cut2Seq"></div>
         </div>
-
         <div class="calc-row">
             <input class="qty-input" id="reg1">
             <div>Regular Hem @ $12.50 / yd</div>
@@ -1232,7 +878,6 @@ button {
             <div>Regular Hem @ $12.50 / yd</div>
             <div class="seq-col"><input type="checkbox" id="reg2Seq"></div>
         </div>
-
         <div class="calc-row">
             <input class="qty-input" id="horse1">
             <div>Horsehair Hem @ $25.00 / yd</div>
@@ -1247,25 +892,18 @@ button {
         <hr>
 
         <div class="calc-row">
-            <div></div>
-            <div>Add Glitter (+ $10 flat)</div>
+            <div></div><div>Add Glitter (+ $10 flat)</div>
             <div class="seq-col"><input type="checkbox" id="glitterCheck"></div>
         </div>
-
         <div class="rush-inline">
-            <label>
-                <input type="checkbox" id="hemRushToggle" onchange="toggleRushDate()">
-                Apply Rush Fee (Over Capacity)
-            </label>
+            <label><input type="checkbox" id="hemRushToggle" onchange="toggleRushDate()">Apply Rush Fee (Over Capacity)</label>
         </div>
-
         <div id="hemRushDateWrap" class="rush-date">
             <label>Work Date in RED</label>
             <input type="date" id="hemRushDate">
         </div>
 
         <button class="primary-btn" onclick="calculateHem()">Calculate</button>
-
         <div class="results-box">
             <div id="totalYards">Total Yards: 0.00</div>
             <div id="hemSubtotal">Subtotal: $0.00</div>
@@ -1273,39 +911,31 @@ button {
             <div id="hemRushFee">Rush Fee: $0.00</div>
             <div id="hemFinalTotal">Total: $0.00</div>
         </div>
-
         <button class="close-btn" onclick="closeModal('hemModal')">Close</button>
     </div>
 </div>
 
-<!-- ===============================
-     MANAGER CHECKLIST (MOBILE MODAL)
-=============================== -->
+<!-- MANAGER CHECKLIST MOBILE MODAL -->
 <div id="staffModal" class="modal-overlay">
-    <div class="modal-box" style="padding:0; max-width:100%; height:100vh;">
+    <div class="modal-box" style="padding:0;max-width:100%;height:100vh;">
         <div class="modal-close-x" onclick="closeModal('staffModal')">✕</div>
-        <iframe
-            id="staffModalIframe"
-            src="https://parkwaydrycleaners-max.github.io/taskschedapp/manchecklist.html"
-            style="width:100%; height:100%; border:none;">
-        </iframe>
+        <iframe id="staffModalIframe"
+                src="https://parkwaydrycleaners-max.github.io/taskschedapp/manchecklist.html"
+                title="Manager Checklist"
+                style="width:100%;height:100%;border:none;"></iframe>
     </div>
 </div>
-    
-<!-- ===============================
-     RUG CLEAN ESTIMATOR MODAL
-=============================== -->
+
+<!-- RUG CLEAN ESTIMATOR -->
 <div id="rugModal" class="modal-overlay">
     <div class="modal-box">
         <div class="modal-close-x" onclick="closeModal('rugModal')">✕</div>
         <h2>Rug Clean Estimator</h2>
-
         <div class="rug-dimensions">
             <input class="qty-input" id="rugLength" placeholder="Length">
             <span class="rug-multiply">×</span>
             <input class="qty-input" id="rugWidth" placeholder="Width">
         </div>
-
         <div class="rug-units">
             <label>Units:</label>
             <select id="rugUnit">
@@ -1314,65 +944,48 @@ button {
                 <option value="cm">Centimeters</option>
             </select>
         </div>
-
         <div class="rug-results">
             <div id="rugArea">Area: 0.00 sq ft</div>
             <div id="rugPrice">Price: $0.00</div>
         </div>
-
         <button onclick="calculateRug()">Calculate</button>
         <button class="close-btn" onclick="closeModal('rugModal')">Close</button>
     </div>
 </div>
 
-<!-- ===============================
-     RUSH FEE CALCULATOR MODAL
-=============================== -->
+<!-- RUSH FEE CALCULATOR -->
 <div id="rushModal" class="modal-overlay">
     <div class="modal-box">
         <div class="modal-close-x" onclick="closeModal('rushModal')">✕</div>
         <h2>Rush Fee Calculator</h2>
-
         <div class="rush-field">
             <label>Alteration Price ($)</label>
             <input id="rushBasePrice" type="number" step="0.01">
         </div>
-
         <div class="rush-field">
             <label>Work Date in RED</label>
             <input id="rushWorkDate" type="date">
         </div>
-
         <div class="results-box">
             <div id="rushDays">Days Until Work: —</div>
             <div id="rushPercent">Rush %: —</div>
             <div id="rushFee">Rush Fee: $0.00</div>
             <div id="rushTotal">Total with Rush: $0.00</div>
         </div>
-
         <button onclick="calculateRush()">Calculate</button>
         <button class="close-btn" onclick="closeModal('rushModal')">Close</button>
     </div>
 </div>
 
-<!-- ===============================
-     WEDDING DRESS CLEAN MODAL
-=============================== -->
+<!-- WEDDING DRESS ESTIMATOR -->
 <div id="weddingModal" class="modal-overlay">
     <div class="modal-box">
         <div class="modal-close-x" onclick="closeModal('weddingModal')">✕</div>
         <h2>Wedding Dress Estimate</h2>
 
-        <!-- BEFORE / AFTER SWITCH -->
         <div class="wedding-timing-switch">
-            <label>
-                <input type="radio" name="weddingTiming" value="after" checked onchange="toggleWeddingTiming()">
-                After Wedding
-            </label>
-            <label>
-                <input type="radio" name="weddingTiming" value="before" onchange="toggleWeddingTiming()">
-                Before Wedding
-            </label>
+            <label><input type="radio" name="weddingTiming" value="after" checked onchange="toggleWeddingTiming()">After Wedding</label>
+            <label><input type="radio" name="weddingTiming" value="before" onchange="toggleWeddingTiming()">Before Wedding</label>
         </div>
 
         <div class="dress-type-image">
@@ -1382,19 +995,17 @@ button {
         <div class="estimator-section">
             <div class="section-title">Dress Type</div>
             <div class="dress-type-options">
-                <!-- Added onchange to all radios -->
-                <label><input type="radio" name="dressSize" value="100" checked onchange="calculateWedding()"> A-Line</label>
-                <label><input type="radio" name="dressSize" value="85" onchange="calculateWedding()"> Mermaid</label>
-                <label><input type="radio" name="dressSize" value="85" onchange="calculateWedding()"> Empire</label>
-                <label><input type="radio" name="dressSize" value="125" onchange="calculateWedding()"> Ball Gown</label>
-                <label><input type="radio" name="dressSize" value="60" onchange="calculateWedding()"> Sheath</label>
+                <label><input type="radio" name="dressSize" value="100" checked onchange="calculateWedding()">A-Line</label>
+                <label><input type="radio" name="dressSize" value="85" onchange="calculateWedding()">Mermaid</label>
+                <label><input type="radio" name="dressSize" value="85" onchange="calculateWedding()">Empire</label>
+                <label><input type="radio" name="dressSize" value="125" onchange="calculateWedding()">Ball Gown</label>
+                <label><input type="radio" name="dressSize" value="60" onchange="calculateWedding()">Sheath</label>
             </div>
         </div>
 
         <div class="estimator-section">
             <div class="section-title">Train Length</div>
             <div class="option-group">
-                <!-- Added onchange to all checkboxes -->
                 <label><input type="checkbox" class="train-option" value="25" onchange="calculateWedding()">Short (Chapel)</label>
                 <label><input type="checkbox" class="train-option" value="45" onchange="calculateWedding()">Floor Length (Sweep/Brush)</label>
                 <label><input type="checkbox" class="train-option" value="50" onchange="calculateWedding()">Long (Cathedral)</label>
@@ -1407,12 +1018,11 @@ button {
         <div class="estimator-section">
             <div class="section-title">Details</div>
             <div class="checkbox-grid">
-                <!-- Added onchange to all checkboxes -->
-                <label><input type="checkbox" class="wedding-addon" value="45" onchange="calculateWedding()"> Heavy lace</label>
-                <label><input type="checkbox" class="wedding-addon" value="45" onchange="calculateWedding()"> Embroidery</label>
-                <label><input type="checkbox" class="wedding-addon" value="65" onchange="calculateWedding()"> Beading / Sequins</label>
-                <label><input type="checkbox" class="wedding-addon" value="30" onchange="calculateWedding()"> Petticoat</label>
-                <label><input type="checkbox" class="wedding-addon" value="25" onchange="calculateWedding()"> Glitter</label>
+                <label><input type="checkbox" class="wedding-addon" value="45" onchange="calculateWedding()">Heavy lace</label>
+                <label><input type="checkbox" class="wedding-addon" value="45" onchange="calculateWedding()">Embroidery</label>
+                <label><input type="checkbox" class="wedding-addon" value="65" onchange="calculateWedding()">Beading / Sequins</label>
+                <label><input type="checkbox" class="wedding-addon" value="30" onchange="calculateWedding()">Petticoat</label>
+                <label><input type="checkbox" class="wedding-addon" value="25" onchange="calculateWedding()">Glitter</label>
             </div>
         </div>
 
@@ -1420,12 +1030,11 @@ button {
             <div class="section-title">Optional Services</div>
             <div class="checkbox-grid">
                 <label id="preservationLabel">
-                    <!-- Added onchange -->
-                    <input type="checkbox" class="wedding-addon" id="preservationCheckbox" value="125" onchange="calculateWedding()"> 
+                    <input type="checkbox" class="wedding-addon" id="preservationCheckbox" value="125" onchange="calculateWedding()">
                     Preservation boxing
                 </label>
-                <label><input type="checkbox" class="wedding-addon" value="-40" onchange="calculateWedding()"> Pressing / steaming</label>
-                <label><input type="checkbox" class="wedding-addon" value="25" onchange="calculateWedding()"> Stains (Unguaranteed)</label>
+                <label><input type="checkbox" class="wedding-addon" value="-40" onchange="calculateWedding()">Pressing / steaming</label>
+                <label><input type="checkbox" class="wedding-addon" value="25" onchange="calculateWedding()">Stains (Unguaranteed)</label>
             </div>
         </div>
 
@@ -1433,64 +1042,34 @@ button {
             <div id="weddingTotal">Estimated Total: $0.00</div>
             <div class="estimate-note">Estimate only. Final price confirmed after inspection.</div>
         </div>
-
-        <!-- Removed the "Calculate" button, kept only Close -->
         <button class="close-btn" onclick="closeModal('weddingModal')">Close</button>
     </div>
 </div>
 
-<!-- ===============================
-     VOICEMAIL INSTRUCTIONS MODAL
-=============================== -->
+<!-- VOICEMAIL -->
 <div id="voicemailModal" class="modal-overlay">
     <div class="modal-box">
         <div class="modal-close-x" onclick="closeModal('voicemailModal')">✕</div>
-
         <h2>Check Voicemail</h2>
-
         <p><strong>To check the voicemail from the landline:</strong></p>
-
-        <ol style="padding-left: 18px; margin-top: 10px;">
-            <li>
-                Pick up the phone and dial  
-                <strong>*98</strong>
-            </li>
-            <li>
-                Press the <strong>Green</strong> button to call
-            </li>
+        <ol style="padding-left:18px;margin-top:10px;">
+            <li>Pick up the phone and dial <strong>*98</strong></li>
+            <li>Press the <strong>Green</strong> button to call</li>
             <li>
                 When prompted for a password, enter the PIN and press #:
-                <div style="
-                    background:#f9f9f9;
-                    padding:10px;
-                    border-radius:8px;
-                    text-align:center;
-                    font-size:1.3rem;
-                    font-weight:bold;
-                    margin-top:8px;
-                ">
-                    Voicemail PIN: 1016 # 
+                <div style="background:#f9f9f9;padding:10px;border-radius:8px;text-align:center;font-size:1.3rem;font-weight:bold;margin-top:8px;">
+                    Voicemail PIN: 1016 #
                 </div>
-            <li>
-                YOU HAVE TO PRESS #1 TO LISTEN TO THE VOICEMAIL.
-                LISTEN TO THE VOICEMAILS AND IF CUSTOMER CALL THEM BACK!!!!!
             </li>
-                        <li>
-               Press 4 to delete the Voicemail.
-            </li>
-        <li>
-            Alternative Method: Look at the Gmail for any emails from "PBX"
-        </li>
-             </li>
+            <li>YOU HAVE TO PRESS #1 TO LISTEN TO THE VOICEMAIL. LISTEN TO THE VOICEMAILS AND IF CUSTOMER CALL THEM BACK!!!!!</li>
+            <li>Press 4 to delete the Voicemail.</li>
+            <li>Alternative Method: Look at the Gmail for any emails from "PBX"</li>
         </ol>
-
-        <button class="close-btn" onclick="closeModal('voicemailModal')">
-            Close
-        </button>
+        <button class="close-btn" onclick="closeModal('voicemailModal')">Close</button>
     </div>
 </div>
 
-<!-- Info Modal -->
+<!-- INFO MODAL -->
 <div id="infoModal" class="modal-overlay">
     <div class="modal-box small-modal">
         <div class="modal-close-x" onclick="closeModal('infoModal')">✕</div>
@@ -1498,29 +1077,151 @@ button {
         <button class="close-btn" onclick="closeModal('infoModal')">Close</button>
     </div>
 </div>
-    
-<!-- ===============================
-     FOOTER
-=============================== -->
+
+<!-- FOOTER -->
 <div class="footer">
     <strong>Top Cleaners & Alterations</strong><br>
     1016 W West Covina Parkway<br>
     West Covina, CA 91790<br>
-    Phone: (626) 480‑9200<br>
-    <a href="https://626topcleaners.com" target="_blank">626topcleaners.com</a><br><br>
+    Phone: (626) 480-9200<br>
+    <a href="https://626topcleaners.com" target="_blank" rel="noopener noreferrer">626topcleaners.com</a><br><br>
     Internal Access Only
 </div>
 
-<!-- ===============================
-     ALL JAVASCRIPT
-=============================== -->
 <script>
-/* ==================================================
-   MODAL OPEN / CLOSE
-================================================== */
+/* ============================================================
+   EDIT DOWNLOAD LINKS HERE
+   ============================================================
+
+   This is the ONLY section you need to edit to manage downloads.
+
+   CHANGE AN EXISTING LINK:
+   - Replace the text inside the quotes after url:
+   - Keep the quotes and comma.
+   - You can also change name: and description:
+
+   ADD A DOWNLOAD:
+   - Copy the example block below into DOWNLOAD_LINKS.
+   - Place it before the closing ];
+   - Replace the example values.
+   - Keep the comma after each closing }.
+
+   EXAMPLE BLOCK TO COPY:
+
+   {
+       name: "Name of Download",
+       description: "Optional explanation of what this file is for.",
+       url: "https://example.com/file.zip"
+   },
+
+   REMOVE A DOWNLOAD:
+   - Delete its entire block, from { through },
+
+   CHANGE THE ORDER:
+   - Move an entire block above or below another block.
+
+   IMPORTANT:
+   - Use complete https:// links whenever possible.
+   - Keep each URL on one line.
+   - Use description: "" if no description is needed.
+   - If text needs a double quote, write it as \"
+   - Do not remove the opening [ or closing ];
+   - Save and publish/commit this HTML file after editing.
+   - Once deployment finishes, everyone gets the updated list
+     when they reload the intranet.
+   - No browser storage, database, or add-link form is used.
+   ============================================================ */
+
+const DOWNLOAD_LINKS = [
+    {
+        name: "Reolink Client Software",
+        description: "Windows installer (.exe) for the Reolink camera client.",
+        url: "https://home-cdn.reolink.us/wp-content/uploads/2026/11/04074940e0fcfb9037a8fe56.exe"
+    },
+
+    // ADD MORE DOWNLOAD BLOCKS ABOVE THIS LINE.
+];
+
+/* ============================================================
+   END OF EDITABLE DOWNLOAD LIST
+   No changes are needed below to add or update download links.
+   ============================================================ */
+
+function renderDownloads() {
+    const list = document.getElementById("downloadList");
+    list.replaceChildren();
+
+    DOWNLOAD_LINKS.forEach(item => {
+        // Skip incomplete entries without breaking the rest of the page.
+        if (!item || typeof item.name !== "string" ||
+            typeof item.url !== "string" || !item.name.trim()) return;
+
+        let url;
+        try {
+            url = new URL(item.url);
+
+            // Only allow ordinary web/download links.
+            if (url.protocol !== "https:" && url.protocol !== "http:") return;
+            if (url.username || url.password) return;
+        } catch {
+            console.warn("Invalid download URL skipped:", item.name);
+            return;
+        }
+
+        const row = document.createElement("li");
+        row.className = "download-item";
+
+        const title = document.createElement("h3");
+        title.className = "download-name";
+        title.textContent = item.name;
+        row.appendChild(title);
+
+        if (typeof item.description === "string" && item.description.trim()) {
+            const description = document.createElement("p");
+            description.className = "download-description";
+            description.textContent = item.description;
+            row.appendChild(description);
+        }
+
+        const host = document.createElement("div");
+        host.className = "download-host";
+        host.textContent = url.hostname +
+            (url.protocol === "http:" ? " · Unencrypted HTTP link" : "");
+        row.appendChild(host);
+
+        const link = document.createElement("a");
+        link.className = "download-link";
+        link.href = url.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Open / Download";
+        link.setAttribute("aria-label", "Open or download " + item.name);
+
+        // Cross-origin downloads are handled by the provider/browser.
+        // Do not force a download using fetch or a download attribute.
+        row.appendChild(link);
+        list.appendChild(row);
+    });
+
+    if (!list.children.length) {
+        const empty = document.createElement("li");
+        empty.className = "download-empty";
+        empty.textContent = "No downloads are currently available.";
+        list.appendChild(empty);
+    }
+}
+
+/* MODAL OPEN / CLOSE */
+let downloadsReturnFocus = null;
+
 function openModal(id) {
     const el = document.getElementById(id);
     if (!el) return;
+
+    if (id === "downloadsModal") {
+        downloadsReturnFocus = document.activeElement;
+        renderDownloads();
+    }
 
     el.style.display = "flex";
 
@@ -1534,28 +1235,56 @@ function openModal(id) {
         }, 150);
     }
 
-    if (id === "weddingModal") {
-        calculateWedding();
+    if (id === "weddingModal") calculateWedding();
+
+    if (id === "downloadsModal") {
+        requestAnimationFrame(() => {
+            if (el.style.display === "flex") {
+                el.querySelector(".modal-close-x").focus();
+            }
+        });
     }
 }
 
 function closeModal(id) {
     const el = document.getElementById(id);
     if (el) el.style.display = "none";
+
+    if (id === "downloadsModal" && downloadsReturnFocus) {
+        downloadsReturnFocus.focus();
+    }
 }
 
-/* ESC closes any open modal */
 document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
         document.querySelectorAll(".modal-overlay").forEach(m => {
-            m.style.display = "none";
+            if (m.style.display === "flex") closeModal(m.id);
         });
+    }
+
+    // Keep keyboard navigation inside the Downloads dialog while open.
+    const downloads = document.getElementById("downloadsModal");
+    if (e.key !== "Tab" || downloads.style.display !== "flex") return;
+
+    const focusable = Array.from(downloads.querySelectorAll(
+        'a[href],button:not([disabled]),[tabindex="0"]'
+    )).filter(el => el.getClientRects().length > 0);
+
+    if (!focusable.length) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
     }
 });
 
-/* ==================================================
-   CENTRALIZED RUSH LOGIC (ONE SOURCE OF TRUTH)
-================================================== */
+/* CENTRALIZED RUSH LOGIC */
 function computeRush(baseAmount, workDateValue) {
     if (!workDateValue || baseAmount <= 0) {
         return { days: null, percentLabel: "—", rushFee: 0 };
@@ -1570,13 +1299,12 @@ function computeRush(baseAmount, workDateValue) {
     let days = Math.round((workDate - today) / 86400000);
     if (days < 0) days = 0;
 
-let percent =
-    days <= 1 ? 0.50 :
-    days === 2 ? 0.40 :
-    days === 3 ? 0.30 :
-    days === 4 ? 0.20 : 0.10;
+    let percent =
+        days <= 1 ? 0.50 :
+        days === 2 ? 0.40 :
+        days === 3 ? 0.30 :
+        days === 4 ? 0.20 : 0.10;
 
-    /* $15 flat rule */
     if (baseAmount === 15) {
         return { days, percentLabel: "Flat", rushFee: 5 };
     }
@@ -1588,14 +1316,12 @@ let percent =
     };
 }
 
-/* ==================================================
-   RUSH FEE CALCULATOR
-================================================== */
+/* RUSH CALCULATOR */
 function calculateRush() {
     const base = parseFloat(document.getElementById("rushBasePrice").value) || 0;
     const workDate = document.getElementById("rushWorkDate").value;
-
     const result = computeRush(base, workDate);
+
     if (result.days === null) {
         alert("Please enter a valid base price and work date.");
         return;
@@ -1611,23 +1337,21 @@ function calculateRush() {
         "Total with Rush: $" + (base + result.rushFee).toFixed(2);
 }
 
-/* ==================================================
-   RUG CLEAN ESTIMATOR
-================================================== */
+/* RUG CALCULATOR */
 function calculateRug() {
     const length = parseFloat(document.getElementById("rugLength").value) || 0;
-    const width  = parseFloat(document.getElementById("rugWidth").value) || 0;
-    const unit   = document.getElementById("rugUnit").value;
+    const width = parseFloat(document.getElementById("rugWidth").value) || 0;
+    const unit = document.getElementById("rugUnit").value;
 
     let lengthFt = length;
-    let widthFt  = width;
+    let widthFt = width;
 
     if (unit === "in") {
         lengthFt = length / 12;
-        widthFt  = width / 12;
+        widthFt = width / 12;
     } else if (unit === "cm") {
         lengthFt = length / 30.48;
-        widthFt  = width / 30.48;
+        widthFt = width / 30.48;
     }
 
     const areaSqFt = lengthFt * widthFt;
@@ -1639,25 +1363,16 @@ function calculateRug() {
         "Price: $" + price.toFixed(2);
 }
 
-/* ==================================================
-   WEDDING DRESS CLEAN ESTIMATOR
-================================================== */
+/* WEDDING CALCULATOR */
 function calculateWedding() {
     let total = 0;
-
-    // Dress type (still radio)
     const size = document.querySelector('input[name="dressSize"]:checked');
     if (size) total += parseFloat(size.value);
 
-    // Train lengths (NOW MULTIPLE)
-    const trains = document.querySelectorAll('.train-option:checked');
-    trains.forEach(t => {
+    document.querySelectorAll(".train-option:checked").forEach(t => {
         total += parseFloat(t.value);
     });
-
-    // Details + Optional Services
-    const addons = document.querySelectorAll('.wedding-addon:checked');
-    addons.forEach(a => {
+    document.querySelectorAll(".wedding-addon:checked").forEach(a => {
         total += parseFloat(a.value);
     });
 
@@ -1665,31 +1380,24 @@ function calculateWedding() {
         "Estimated Total: $" + total.toFixed(2);
 }
 
-/* ==================================================
-   WEDDING TIMING LOGIC
-================================================== */
 function toggleWeddingTiming() {
-    const isBefore = document.querySelector('input[name="weddingTiming"][value="before"]').checked;
+    const isBefore = document.querySelector(
+        'input[name="weddingTiming"][value="before"]'
+    ).checked;
     const presLabel = document.getElementById("preservationLabel");
     const presCheck = document.getElementById("preservationCheckbox");
 
     if (isBefore) {
-        // Hide the option
         presLabel.classList.add("hidden-option");
-        // Uncheck it so it doesn't add cost
         presCheck.checked = false;
     } else {
-        // Show the option
         presLabel.classList.remove("hidden-option");
     }
-    
-    // Recalculate immediately so the total updates if we unchecked the box
+
     calculateWedding();
 }
 
-/* ==================================================
-   DRESS HEM ESTIMATOR
-================================================== */
+/* HEM CALCULATOR */
 function toggleRushDate() {
     const wrap = document.getElementById("hemRushDateWrap");
     wrap.style.display =
@@ -1713,14 +1421,10 @@ function calculateHem() {
         const y = parseFloat(document.getElementById(qty).value) || 0;
         yards += y;
         subtotal += y * rate;
-        if (document.getElementById(seq).checked) {
-            subtotal += y * 5;
-        }
+        if (document.getElementById(seq).checked) subtotal += y * 5;
     });
 
-    if (document.getElementById("glitterCheck").checked) {
-        subtotal += 10;
-    }
+    if (document.getElementById("glitterCheck").checked) subtotal += 10;
 
     document.getElementById("totalYards").innerText =
         "Total Yards: " + yards.toFixed(2);
@@ -1750,51 +1454,33 @@ function calculateHem() {
         "Total: $" + (subtotal + rushFee).toFixed(2);
 }
 
-/* ==================================================
-   SNEAKER ESTIMATOR
-================================================== */
-    
+/* SNEAKER CALCULATOR */
 function calculateSneaker() {
     let total = 0;
-
-    // Base size
     const size = document.querySelector('input[name="sneakerSize"]:checked');
     if (size) total += parseFloat(size.value);
 
-    // Materials (must select at least one)
-    const materials = document.querySelectorAll('.sneaker-material:checked');
-    let materialTotal = 0;
-
-    materials.forEach(m => {
-        materialTotal += parseFloat(m.value);
-    });
-
-    total += materialTotal;
-
-    // Additional services
-    const addons = document.querySelectorAll('.sneaker-addon:checked');
-    addons.forEach(a => {
+    const materials = document.querySelectorAll(".sneaker-material:checked");
+    materials.forEach(m => { total += parseFloat(m.value); });
+    document.querySelectorAll(".sneaker-addon:checked").forEach(a => {
         total += parseFloat(a.value);
     });
 
-    // Validation: At least one material
     const warning = document.getElementById("sneakerWarning");
 
     if (materials.length === 0) {
         warning.innerText = "Please select at least one material.";
         document.getElementById("sneakerTotal").innerText = "Estimated Total: —";
         return;
-    } else {
-        warning.innerText = "";
     }
 
+    warning.innerText = "";
     document.getElementById("sneakerTotal").innerText =
         "Estimated Total: $" + total.toFixed(2);
 }
 
 function showVintageInfo(e) {
     e.stopPropagation();
-
     document.getElementById("infoContent").innerHTML = `
         <p>
         A sneaker is generally considered vintage if it is at least 20 years old.
@@ -1806,13 +1492,11 @@ function showVintageInfo(e) {
         are officially considered vintage.
         </p>
     `;
-
-    openModal('infoModal');
+    openModal("infoModal");
 }
 
 function showLuxuryInfo(e) {
     e.stopPropagation();
-
     document.getElementById("infoContent").innerHTML = `
         <p>
         The shoe is generally considered luxury if the designer
@@ -1820,55 +1504,37 @@ function showLuxuryInfo(e) {
         </p>
         <p>
         <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vRmUsQz_ALi-Q_DW6y3e6wjslq2S3onzpjpMrzYFh_wwstnvb79wxRDG9yGCqrbtKNpqSwQy-Y4Ro0k/pubhtml?gid=150558302&single=true"
-           target="_blank"
-           style="color:#0066cc; text-decoration:underline;">
+           target="_blank" rel="noopener noreferrer"
+           style="color:#0066cc;text-decoration:underline;">
            View Luxury Brand List
         </a>
         </p>
     `;
-
-    openModal('infoModal');
+    openModal("infoModal");
 }
 
 function showLowTopInfo(e) {
     e.stopPropagation();
-
-    document.getElementById("infoContent").innerHTML = `
-        <p>
-        BELOW ANKLE shoes, ie sandals, loafers, low top Vans.
-        </p>
-    `;
-
-    openModal('infoModal');
+    document.getElementById("infoContent").innerHTML =
+        "<p>BELOW ANKLE shoes, ie sandals, loafers, low top Vans.</p>";
+    openModal("infoModal");
 }
 
 function showMediumTopInfo(e) {
     e.stopPropagation();
-
-    document.getElementById("infoContent").innerHTML = `
-        <p>
-        AT ANKLE shoes, ie high top Converse, Jordan Mid.
-        </p>
-    `;
-
-    openModal('infoModal');
+    document.getElementById("infoContent").innerHTML =
+        "<p>AT ANKLE shoes, ie high top Converse, Jordan Mid.</p>";
+    openModal("infoModal");
 }
 
 function showHighTopInfo(e) {
     e.stopPropagation();
-
-    document.getElementById("infoContent").innerHTML = `
-        <p>
-        ABOVE ANKLE shoes, ie Jordan 1 High.
-        </p>
-    `;
-
-    openModal('infoModal');
+    document.getElementById("infoContent").innerHTML =
+        "<p>ABOVE ANKLE shoes, ie Jordan 1 High.</p>";
+    openModal("infoModal");
 }
-    
-/* ==================================================
-   GOOGLE REVIEWS (LIVE)
-================================================== */
+
+/* GOOGLE REVIEWS */
 const WORKER_URL = "https://reviews-prioxy.parkwaydrycleaners.workers.dev";
 
 function bars(count, icon) {
@@ -1892,22 +1558,16 @@ fetch(WORKER_URL + "/google")
         const n = Math.round(t * 0.10);
         const g = t - p - n;
 
-        document.getElementById("google-rating").innerText =
-            `⭐ ${r} (${t})`;
-        document.getElementById("google-bars").innerHTML =
-            renderBars(p, n, g);
+        document.getElementById("google-rating").innerText = `⭐ ${r} (${t})`;
+        document.getElementById("google-bars").innerHTML = renderBars(p, n, g);
     })
     .catch(() => {
         const el = document.getElementById("google-rating");
         if (el) el.innerText = "Unavailable";
     });
 
-/* ==================================================
-   MOBILE ACCORDION LOGIC
-================================================== */
+/* MOBILE ACCORDION */
 document.addEventListener("DOMContentLoaded", function () {
-    if (matchMedia("(min-width: 901px)").matches) return;
-
     const groups = document.querySelectorAll(".tile-group");
 
     groups.forEach(group => {
@@ -1915,6 +1575,8 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!title) return;
 
         title.addEventListener("click", () => {
+            if (matchMedia("(min-width: 901px)").matches) return;
+
             groups.forEach(g => {
                 if (g !== group) g.classList.remove("active");
             });
@@ -1922,8 +1584,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 });
-    
 </script>
-
 </body>
 </html>
